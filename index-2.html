@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ankit Singh — Supply Chain & Operations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+  :root{
+    --navy:#16233A;
+    --steel:#3D5A73;
+    --steel-light:#7C97AB;
+    --kraft:#E7E1CE;
+    --kraft-dark:#D9D0B4;
+    --amber:#E09420;
+    --amber-dark:#B97514;
+    --ink:#1E2420;
+    --white:#FBFAF5;
+    --line: rgba(30,36,32,0.18);
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:var(--kraft);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Oswald', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.03em;
+    margin:0;
+  }
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+  a{ color:inherit; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important; }
+  }
+
+  ::selection{ background:var(--amber); color:var(--navy); }
+
+  /* ---------- layout shell ---------- */
+  .wrap{ max-width:980px; margin:0 auto; padding:0 28px; }
+  section{ padding:72px 0; border-bottom:1px solid var(--line); }
+  section:last-of-type{ border-bottom:none; }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--steel);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px; height:1px;
+    background:var(--amber);
+    display:inline-block;
+  }
+
+  /* ---------- nav ---------- */
+  header.topbar{
+    position:sticky; top:0; z-index:50;
+    background:var(--navy);
+    color:var(--white);
+    border-bottom:3px solid var(--amber);
+  }
+  .topbar .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding-top:14px; padding-bottom:14px;
+  }
+  .brandmark{
+    font-family:'Oswald', sans-serif;
+    font-weight:600;
+    font-size:15px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    display:flex; align-items:center; gap:10px;
+  }
+  .brandmark .code{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--amber);
+    letter-spacing:0.05em;
+  }
+  nav.links{ display:flex; gap:26px; font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.06em; }
+  nav.links a{ text-decoration:none; opacity:0.8; transition:opacity 0.2s; text-transform:uppercase; }
+  nav.links a:hover, nav.links a:focus-visible{ opacity:1; color:var(--amber); }
+  @media (max-width:640px){ nav.links{ display:none; } }
+
+  /* ---------- hero / waybill ---------- */
+  .hero{ padding-top:56px; padding-bottom:56px; border-bottom:none; }
+  .waybill{
+    position:relative;
+    background:var(--white);
+    border:1.5px solid var(--ink);
+    padding:34px 34px 28px;
+  }
+  .waybill::before, .waybill::after{
+    content:"";
+    position:absolute; top:-9px; bottom:-9px; width:18px;
+    background-image: radial-gradient(circle at center, var(--kraft) 5px, transparent 5.5px);
+    background-size:18px 22px;
+    background-repeat:repeat-y;
+  }
+  .waybill::before{ left:-9px; }
+  .waybill::after{ right:-9px; }
+
+  .waybill-top{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    gap:20px; flex-wrap:wrap;
+    border-bottom:1px dashed var(--line);
+    padding-bottom:18px; margin-bottom:22px;
+  }
+  .waybill-top .label{
+    font-family:'IBM Plex Mono', monospace; font-size:11px;
+    letter-spacing:0.14em; color:var(--steel); text-transform:uppercase;
+    margin-bottom:6px;
+  }
+  .waybill-top .value{ font-family:'IBM Plex Mono', monospace; font-size:14px; }
+  .hero-name{ font-size:clamp(40px, 7vw, 72px); line-height:0.98; font-weight:700; }
+  .hero-role{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:14px; color:var(--steel);
+    margin-top:10px; letter-spacing:0.03em;
+  }
+  .hero-summary{ max-width:640px; margin-top:22px; font-size:16px; color:#33372F; }
+
+  .route-strip{
+    margin-top:26px; padding-top:22px; border-top:1px dashed var(--line);
+    display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+    font-family:'IBM Plex Mono', monospace; font-size:13px;
+  }
+  .route-strip .stop{ display:flex; align-items:center; gap:8px; }
+  .route-strip .dot{ width:8px; height:8px; border-radius:50%; background:var(--amber); }
+  .route-strip .arrow{ color:var(--steel-light); }
+
+  .contact-row{
+    margin-top:20px; display:flex; flex-wrap:wrap; gap:18px;
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--steel);
+  }
+  .contact-row a{ text-decoration:none; border-bottom:1px solid transparent; }
+  .contact-row a:hover{ border-bottom-color:var(--amber); color:var(--ink); }
+
+  /* ---------- section headers ---------- */
+  .sec-head{ display:flex; align-items:baseline; justify-content:space-between; margin-bottom:34px; flex-wrap:wrap; gap:10px; }
+  .sec-head h2{ font-size:clamp(26px,4vw,36px); }
+  .sec-head .idx{ font-family:'IBM Plex Mono', monospace; font-size:13px; color:var(--steel-light); }
+
+  /* ---------- manifest route (experience) ---------- */
+  .manifest{ position:relative; }
+  .manifest::before{
+    content:""; position:absolute; left:15px; top:8px; bottom:8px; width:2px;
+    background:repeating-linear-gradient(to bottom, var(--steel-light) 0 6px, transparent 6px 12px);
+  }
+  .stopnode{ position:relative; padding-left:52px; margin-bottom:38px; }
+  .stopnode:last-child{ margin-bottom:0; }
+  .stopnode::before{
+    content:""; position:absolute; left:6px; top:4px; width:20px; height:20px;
+    border-radius:50%; background:var(--navy); border:3px solid var(--amber);
+  }
+  .stop-meta{
+    display:flex; flex-wrap:wrap; gap:12px; align-items:baseline; margin-bottom:6px;
+  }
+  .stop-tag{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.08em;
+    background:var(--navy); color:var(--amber); padding:3px 9px; text-transform:uppercase;
+  }
+  .stop-dur{ font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--steel); }
+  .stopnode h3{ font-size:20px; margin-bottom:4px; text-transform:none; letter-spacing:0.005em; }
+  .stopnode .org{ font-family:'IBM Plex Mono', monospace; font-size:13px; color:var(--steel); margin-bottom:10px; }
+  .stopnode ul{ margin:0; padding-left:18px; }
+  .stopnode li{ margin-bottom:6px; font-size:15px; color:#33372F; }
+
+  /* ---------- skills ---------- */
+  .skill-grid{ display:flex; flex-wrap:wrap; gap:10px; }
+  .chip{
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px;
+    border:1px solid var(--ink); padding:7px 13px;
+    background:var(--white);
+    position:relative;
+  }
+  .chip::before{ content:"▸ "; color:var(--amber); }
+
+  /* ---------- education table ---------- */
+  table.edu{ width:100%; border-collapse:collapse; font-size:14.5px; }
+  table.edu th{
+    text-align:left; font-family:'IBM Plex Mono', monospace; font-size:11px;
+    letter-spacing:0.1em; text-transform:uppercase; color:var(--steel);
+    padding:10px 12px; border-bottom:2px solid var(--ink);
+  }
+  table.edu td{ padding:14px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+  table.edu tr:last-child td{ border-bottom:none; }
+  .edu-result{ font-family:'IBM Plex Mono', monospace; color:var(--amber-dark); font-weight:500; }
+
+  /* ---------- certifications: stamps ---------- */
+  .cert-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(230px,1fr)); gap:16px; }
+  .stamp{
+    border:2px solid var(--steel); padding:16px; position:relative;
+    background:var(--white);
+  }
+  .stamp::before{
+    content:"CERTIFIED"; position:absolute; top:8px; right:10px;
+    font-family:'IBM Plex Mono', monospace; font-size:9px; letter-spacing:0.15em;
+    color:var(--steel-light); transform:rotate(6deg);
+  }
+  .stamp h4{ font-family:'Oswald',sans-serif; font-size:15px; text-transform:none; letter-spacing:0; margin-bottom:6px; padding-right:70px; }
+  .stamp .issuer{ font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--steel); }
+
+  /* ---------- two column ---------- */
+  .cols{ display:grid; grid-template-columns:1.3fr 1fr; gap:48px; }
+  @media (max-width:760px){ .cols{ grid-template-columns:1fr; } }
+
+  .achieve-list{ list-style:none; margin:0; padding:0; }
+  .achieve-list li{
+    padding:12px 0 12px 26px; border-bottom:1px solid var(--line);
+    position:relative; font-size:14.5px;
+  }
+  .achieve-list li:last-child{ border-bottom:none; }
+  .achieve-list li::before{
+    content:"★"; position:absolute; left:0; top:12px; color:var(--amber); font-size:12px;
+  }
+
+  .lang-list{ display:flex; flex-wrap:wrap; gap:8px; }
+  .lang-chip{
+    font-family:'IBM Plex Mono', monospace; font-size:12px;
+    background:var(--navy); color:var(--white); padding:5px 10px;
+  }
+
+  /* ---------- footer / contact ---------- */
+  footer{ background:var(--navy); color:var(--white); padding:56px 0 40px; }
+  footer .wrap{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:24px; }
+  footer h2{ color:var(--white); font-size:28px; }
+  footer p{ color:var(--steel-light); max-width:420px; margin-top:10px; font-size:14.5px; }
+  .footer-links{ display:flex; flex-direction:column; gap:10px; font-family:'IBM Plex Mono', monospace; font-size:13px; }
+  .footer-links a{ text-decoration:none; color:var(--white); border-bottom:1px solid rgba(255,255,255,0.2); padding-bottom:2px; width:fit-content; }
+  .footer-links a:hover{ border-bottom-color:var(--amber); color:var(--amber); }
+  .foot-bottom{
+    margin-top:40px; padding-top:20px; border-top:1px solid rgba(255,255,255,0.15);
+    font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--steel-light);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
+  }
+
+  @media (max-width:600px){
+    section{ padding:52px 0; }
+    .waybill{ padding:22px 18px; }
+    .stop-meta{ flex-direction:column; align-items:flex-start; gap:6px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brandmark">ANKIT SINGH <span class="code">// SCM-OPS</span></div>
+    <nav class="links">
+      <a href="#experience">Route</a>
+      <a href="#skills">Manifest</a>
+      <a href="#education">Education</a>
+      <a href="#certifications">Certs</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="waybill">
+      <div class="waybill-top">
+        <div>
+          <div class="label">Consignee / Candidate</div>
+          <div class="value">Ankit Singh</div>
+        </div>
+        <div>
+          <div class="label">Origin</div>
+          <div class="value">Kolkata, IN</div>
+        </div>
+        <div>
+          <div class="label">Destination</div>
+          <div class="value">Supply Chain &amp; Ops</div>
+        </div>
+        <div>
+          <div class="label">Manifest No.</div>
+          <div class="value">AS-2027-SCM</div>
+        </div>
+      </div>
+
+      <h1 class="hero-name">Supply Chain<br>&amp; Operations</h1>
+      <div class="hero-role">MBA Candidate — Logistics &amp; Supply Chain Management, Adamas University</div>
+
+      <p class="hero-summary">
+        Logistics and supply chain professional in training, with hands-on warehouse experience at an
+        Amazon Fulfillment Center and cross-industry exposure to business resilience planning and CRM
+        rollout. Grounded in warehousing, order fulfillment, and process coordination — looking for an
+        entry-level role to put that groundwork to work on real supply chain efficiency.
+      </p>
+
+      <div class="route-strip">
+        <div class="stop"><span class="dot"></span>Hospital Ops</div>
+        <span class="arrow">→</span>
+        <div class="stop"><span class="dot"></span>Fulfillment Center</div>
+        <span class="arrow">→</span>
+        <div class="stop"><span class="dot"></span>CRM &amp; Resilience</div>
+        <span class="arrow">→</span>
+        <div class="stop"><span class="dot"></span>MBA — SCM</div>
+      </div>
+
+      <div class="contact-row">
+        <a href="mailto:ankitsinghanii0010@gmail.com">ankitsinghanii0010@gmail.com</a>
+        <span>+91 98312 61233</span>
+        <a href="https://linkedin.com/in/ankit-singh-39552826a" target="_blank" rel="noopener">linkedin.com/in/ankit-singh-39552826a</a>
+        <span>52/3 B.B Ganguly Street, Kolkata – 700012</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Route Manifest</h2>
+      <div class="idx">05 stops — reverse chronological</div>
+    </div>
+
+    <div class="manifest">
+
+      <div class="stopnode">
+        <div class="stop-meta">
+          <span class="stop-tag">Warehouse Ops</span>
+          <span class="stop-dur">3 months</span>
+        </div>
+        <h3>Warehouse Associate</h3>
+        <div class="org">Amazon Fulfillment Center — via Yusen Logistics</div>
+        <ul>
+          <li>Supported day-to-day warehouse operations including receiving, put-away, picking, and packing in a high-volume fulfillment environment.</li>
+          <li>Followed standard operating procedures for inventory accuracy, order processing, and safety compliance.</li>
+          <li>Collaborated with the team to meet daily throughput and dispatch targets.</li>
+        </ul>
+      </div>
+
+      <div class="stopnode">
+        <div class="stop-meta">
+          <span class="stop-tag">Industrial Trainee</span>
+          <span class="stop-dur">Nov 2025 – Dec 2025</span>
+        </div>
+        <h3>Business Resilience Planning &amp; Zoho CRM Project</h3>
+        <div class="org">Industry engagement</div>
+        <ul>
+          <li>Contributed to business resilience planning initiatives aimed at strengthening organizational cybersecurity preparedness.</li>
+          <li>Assisted in the planning and implementation phases of a Zoho CRM rollout, supporting process documentation and coordination.</li>
+        </ul>
+      </div>
+
+      <div class="stopnode">
+        <div class="stop-meta">
+          <span class="stop-tag">Patient Care</span>
+          <span class="stop-dur">1 year</span>
+        </div>
+        <h3>Patient Care Executive</h3>
+        <div class="org">Ruban Memorial Hospital, Patna</div>
+        <ul>
+          <li>Coordinated patient admission, discharge, and service workflows.</li>
+          <li>Developed process-coordination and stakeholder-communication skills transferable to supply chain and operations roles.</li>
+        </ul>
+      </div>
+
+      <div class="stopnode">
+        <div class="stop-meta">
+          <span class="stop-tag">Service Excellence</span>
+          <span class="stop-dur">1 month</span>
+        </div>
+        <h3>Executive (Service Excellence)</h3>
+        <div class="org">Narayana Health, Bangalore</div>
+        <ul>
+          <li>Gained exposure to OPD executive functions and patient care coordination.</li>
+          <li>Worked across IP admission/discharge and billing workflows during a 2-month engagement with Narayana Hrudayalaya, plus a 1-month executive role at Narayana Health.</li>
+        </ul>
+      </div>
+
+      <div class="stopnode">
+        <div class="stop-meta">
+          <span class="stop-tag">Industry Visit</span>
+          <span class="stop-dur">1 day</span>
+        </div>
+        <h3>Cross-Departmental Operations Observation</h3>
+        <div class="org">IQ City Hospital, Durgapur</div>
+        <ul>
+          <li>Observed operations across OPD, IP, CSSD, Emergency, Radiology, OT, Morgue, Laundry, and Medical Records — building broad process-flow awareness applicable to operations management.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Cargo Manifest — Skills</h2>
+      <div class="idx">contents declared</div>
+    </div>
+    <div class="skill-grid">
+      <span class="chip">Supply Chain Management</span>
+      <span class="chip">Warehouse Operations</span>
+      <span class="chip">Inventory Management</span>
+      <span class="chip">Order Fulfillment</span>
+      <span class="chip">Procurement Basics</span>
+      <span class="chip">Transportation &amp; Logistics</span>
+      <span class="chip">Business Resilience Planning</span>
+      <span class="chip">Zoho CRM</span>
+      <span class="chip">MS Excel</span>
+      <span class="chip">Data Visualization</span>
+      <span class="chip">Six Sigma Fundamentals</span>
+      <span class="chip">Process Improvement</span>
+      <span class="chip">Team Coordination</span>
+      <span class="chip">Patient / Customer Service Coordination</span>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Education</h2>
+      <div class="idx">4 records on file</div>
+    </div>
+    <table class="edu">
+      <thead>
+        <tr><th>Institution</th><th>Qualification</th><th>Duration</th><th>Result</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Adamas University</td>
+          <td>MBA – Logistics &amp; Supply Chain Management</td>
+          <td>2025 – 2027</td>
+          <td class="edu-result">Pursuing</td>
+        </tr>
+        <tr>
+          <td>NSHM College of Management &amp; Technology, Durgapur (MAKAUT)</td>
+          <td>BBA – Hospital Management</td>
+          <td>2021 – 2024</td>
+          <td class="edu-result">7.26 CGPA</td>
+        </tr>
+        <tr>
+          <td>Gyan Bharati Vidyapith (Boys), WB</td>
+          <td>Higher Secondary (Intermediate)</td>
+          <td>2020 – 2021</td>
+          <td class="edu-result">275</td>
+        </tr>
+        <tr>
+          <td>Shree Jain Vidyalaya, Kolkata</td>
+          <td>Matriculation</td>
+          <td>2017 – 2018</td>
+          <td class="edu-result">325</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Certifications</h2>
+      <div class="idx">issued &amp; verified</div>
+    </div>
+    <div class="cert-grid">
+      <div class="stamp"><h4>Associate Merchant Job Simulation</h4><div class="issuer">Forage (Walmart), 2026</div></div>
+      <div class="stamp"><h4>Data Visualization: Empowering Business with Effective Insights</h4><div class="issuer">Forage (Tata Group), 2026</div></div>
+      <div class="stamp"><h4>Introduction to Six Sigma</h4><div class="issuer">Simplilearn</div></div>
+      <div class="stamp"><h4>Production and Operations Management: Introduction</h4><div class="issuer">SCMDOJO Academy</div></div>
+      <div class="stamp"><h4>Introduction to MS Excel</h4><div class="issuer">Simplilearn</div></div>
+      <div class="stamp"><h4>Time and Productivity Management Techniques</h4><div class="issuer">UpGrad, 2023</div></div>
+      <div class="stamp"><h4>E-Skills in Healthcare</h4><div class="issuer">UpGrad, 2023</div></div>
+      <div class="stamp"><h4>Leading Healthcare Quality and Safety</h4><div class="issuer">Coursera</div></div>
+      <div class="stamp"><h4>Patient Safety and Quality Improvement: Developing a System View</h4><div class="issuer">Coursera</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="more">
+  <div class="wrap cols">
+    <div>
+      <div class="sec-head">
+        <h2>Achievements &amp; Conferences</h2>
+      </div>
+      <ul class="achieve-list">
+        <li>Ranked in the Top 10 of the batch across Semesters 1 and 2 (BBA program).</li>
+        <li>Elected Batch Representative (PR) for the entire batch.</li>
+        <li>Core team volunteer, Blitz 2023 (college fest) — sponsorship and event coordination.</li>
+        <li>Finalist, Inter-Departmental Debate Competition.</li>
+        <li>State-level player, Taekwondo Championship.</li>
+        <li>Received an appreciation certificate during internship at Narayana Health, Bangalore.</li>
+        <li>Webinar: "Green Hospitals, Sustainable Healthcare" — CAHO, March 2023.</li>
+        <li>Webinar: "Clinical Audit and Its Relevance to Outcome Measures" — CAHO, February 2023.</li>
+        <li>National training: "National Intellectual Property Awareness Mission" — NIPAM, February 2023.</li>
+        <li>Conference: "Language and Literature with a Theme of Emerging Trends" — NSHM Knowledge Campus, March 2023.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="sec-head">
+        <h2>Languages</h2>
+      </div>
+      <div class="lang-list">
+        <span class="lang-chip">English — proficient</span>
+        <span class="lang-chip">Hindi</span>
+        <span class="lang-chip">Bengali</span>
+        <span class="lang-chip">Bhojpuri</span>
+        <span class="lang-chip">Kannada — familiar</span>
+      </div>
+      <div class="sec-head" style="margin-top:40px;">
+        <h2>Interests</h2>
+      </div>
+      <div class="lang-list">
+        <span class="lang-chip">Bike riding</span>
+        <span class="lang-chip">Cooking</span>
+        <span class="lang-chip">Travelling</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Let's move something forward.</h2>
+      <p>Open to entry-level roles in supply chain, warehouse operations, and process coordination.</p>
+    </div>
+    <div class="footer-links">
+      <a href="mailto:ankitsinghanii0010@gmail.com">ankitsinghanii0010@gmail.com</a>
+      <a href="tel:+919831261233">+91 98312 61233</a>
+      <a href="https://linkedin.com/in/ankit-singh-39552826a" target="_blank" rel="noopener">LinkedIn Profile</a>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>Kolkata, West Bengal, India</span>
+    <span>Manifest last updated 2026</span>
+  </div>
+</footer>
+
+</body>
+</html>
